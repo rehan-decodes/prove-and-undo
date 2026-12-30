@@ -1,0 +1,6 @@
+# Some sites refuse robots. A refusal (403, 429) is not a broken link, so those pages need a look by hand once a year.
+no_progress = true
+max_retries = 2
+timeout = 30
+accept = ["200..=206", "403", "429"]
+exclude = ["^https://doi\\.org/10\\.2139/", "/issues/new"]

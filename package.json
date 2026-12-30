@@ -1,0 +1,21 @@
+{
+  "name": "prove-and-undo",
+  "version": "1.0.0",
+  "description": "A plain way to work with AI: hand over only what you can prove and undo.",
+  "type": "module",
+  "private": true,
+  "license": "(CC-BY-4.0 AND MIT)",
+  "author": "Rehan Ur Rashid (https://rehanurrashid.com)",
+  "repository": { "type": "git", "url": "git+https://github.com/rehan-decodes/prove-and-undo.git" },
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "test:e2e": "playwright test",
+    "media": "node scripts/media.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1"
+  }
+}

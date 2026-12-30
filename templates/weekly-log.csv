@@ -1,0 +1,2 @@
+week_of,task,minutes_asking,minutes_checking,minutes_fixing,minutes_by_hand,results_checked,results_fixed,most_annoying_mistake,line_added_to_brief,decision_keep_narrow_or_take_back
+EXAMPLE: delete this row,Reply to opening-hours questions,10,15,5,60,20,3,Said we open on Mondays,We are closed on Mondays,keep
