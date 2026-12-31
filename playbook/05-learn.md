@@ -17,7 +17,7 @@ If something outside changes, such as fewer visitors from Google, look at your o
 | 20 to 25 | Keep, narrow or take back |
 | 25 to 30 | Look at limits: any new access, any new tool? Once a month, do the drill instead |
 
-A weekly rhythm is a practical choice. We found no study that shows weekly is better than daily or monthly.
+A weekly rhythm is a practical choice. I found no study that shows weekly is better than daily or monthly.
 
 ---
 

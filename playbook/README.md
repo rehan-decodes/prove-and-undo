@@ -4,7 +4,7 @@ You do not need to learn everything about AI in 2027. You need to know which wor
 
 Here is the whole idea. **Before you give a task to AI, ask two questions. Can I prove the result is right? Can I undo it if it is wrong?** If both answers are yes, try it. If one is no, a person keeps the task, or the AI only prepares a draft.
 
-It takes about an hour to set up one task, then about half an hour a week. Those times are our estimate.
+It takes about an hour to set up one task, then about half an hour a week. Those times are my estimate.
 
 ## The five steps
 
