@@ -11,7 +11,8 @@
   "scripts": {
     "start": "node scripts/serve.mjs",
     "test": "node --test \"tests/*.test.mjs\"",
-    "test:e2e": "playwright test",
+    "artifact": "node scripts/artifact.mjs",
+    "test:e2e": "npm run artifact && playwright test",
     "media": "node scripts/media.mjs"
   },
   "devDependencies": {

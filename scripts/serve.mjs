@@ -1,10 +1,10 @@
-// Serves planner/ on this computer, at the same path as GitHub Pages.
+// Serves planner/ on this computer, at the same path as GitHub Pages. DIR serves another folder.
 import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const root = fileURLToPath(new URL('../planner/', import.meta.url));
+const root = fileURLToPath(new URL(`../${process.env.DIR ?? 'planner'}/`, import.meta.url));
 const base = '/prove-and-undo/';
 const types = { '.html': 'text/html; charset=utf-8', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8' };
 

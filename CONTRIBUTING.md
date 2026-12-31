@@ -19,4 +19,6 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
+`npm run artifact` builds the same planner as one file for a Claude artifact, `dist-artifact/index.html`, and the browser tests run on both pages. Don't edit that file by hand.
+
 The sorting rules sit in the script called `rules`. The table in `tests/rules.test.mjs` is a second copy on purpose, so a change has to be made in both places.

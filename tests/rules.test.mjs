@@ -3,7 +3,8 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import vm from 'node:vm';
 
-const html = readFileSync(new URL('../planner/index.html', import.meta.url), 'utf8');
+// PLANNER points the same tests at the page built for the Claude artifact.
+const html = readFileSync(process.env.PLANNER ?? new URL('../planner/index.html', import.meta.url), 'utf8');
 const source = html.match(/<script id="rules">([\s\S]*?)<\/script>/)[1];
 const context = vm.createContext({});
 vm.runInContext(`${source}\nthis.rules = { QUESTIONS, TOOLS, SAMPLE, sortTask, makePlan, pickTools, planText };`, context);

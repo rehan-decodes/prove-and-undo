@@ -232,7 +232,8 @@ function planText(plan, fields, tools) {
   if (plan.keep) out.push(`KEEP: ${plan.keep.name}`, plan.keep.reason + '.', '');
   if (plan.rest.length) out.push('THE REST', ...plan.rest.map((t) => `- ${t.name}: ${LABELS[t.result].toLowerCase()}. ${t.reason}.`), '');
   if (plan.first) out.push('HALF AN HOUR A WEEK', ...WEEK.map(([m, x]) => `- ${m} min: ${x}`), '');
-  out.push('TOOLS', ...tools.map((t) => `- ${t.name}: ${t.url}`), '', 'From Prove and Undo by Rehan Ur Rashid: https://github.com/rehan-decodes/prove-and-undo');
+  if (tools.length) out.push('TOOLS', ...tools.map((t) => `- ${t.name}: ${t.url}`), '');
+  out.push('From Prove and Undo by Rehan Ur Rashid: https://github.com/rehan-decodes/prove-and-undo');
   return out.join('\n');
 }
 </script>
@@ -415,7 +416,7 @@ function screenPlan() {
     first && h('section', { class: 'card' }, h('h2', {}, 'How to check it'), h('ul', { class: 'rules' }, CHECKS.map((x) => h('li', {}, x))), field(PROOF)),
     first && h('section', { class: 'card' }, h('h2', {}, 'Your half hour, every week'),
       h('table', { 'aria-label': 'The weekly half hour, minute by minute' }, h('tbody', {}, WEEK.map(([m, x]) => h('tr', {}, h('th', { scope: 'row' }, `${m} min`), h('td', {}, x)))))),
-    h('section', { class: 'card' }, h('h2', {}, 'Tools that help'), h('ul', { class: 'links' }, tools.map((t) => h('li', {}, link(t.name, t.url), h('p', { class: 'hint' }, t.why))))),
+    tools.length && h('section', { class: 'card' }, h('h2', {}, 'Tools that help'), h('ul', { class: 'links' }, tools.map((t) => h('li', {}, link(t.name, t.url), h('p', { class: 'hint' }, t.why))))),
     h('div', { class: 'actions' },
       button('Copy my plan', 'main', copy),
       button('Print', 'plain', () => print()),

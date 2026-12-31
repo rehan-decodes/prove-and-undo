@@ -5,6 +5,8 @@ import { expect, test } from '@playwright/test';
 const GOOD = ['Yes', 'Yes', 'Yes', 'Yes', 'No', 'No'];
 const HARD = ['Yes', 'Yes', 'Yes', 'No', 'No', 'No'];
 const NO_PROOF = ['Yes', 'Yes', 'No', 'Yes', 'No', 'No'];
+const file = () => (test.info().project.name === 'artifact' ? 'dist-artifact/index.html' : 'planner/index.html');
+const beforeLaunch = () => readFileSync(file(), 'utf8').includes('link added at launch');
 const LONG = 'Answer the same long question about delivery times, returns and repairs for people who order from us'.padEnd(100, '!');
 
 const addTask = async (page, name) => { await page.getByLabel('What did you do last week?').fill(name); await page.getByRole('button', { name: 'Add', exact: true }).click(); };
@@ -26,7 +28,8 @@ test('a whole plan: one to hand over, one to keep, one not yet', async ({ page }
   await expect(page.locator('.verdict.handover')).toContainText('Reply to common questions');
   await expect(page.locator('.verdict.keep')).toContainText('Hard to undo');
   await expect(page.locator('.rest')).toContainText('First find something to check it against');
-  await expect(page.locator('.links a')).toHaveText(['Planted Mistakes', 'Weekly log']);
+  // Before launch the artifact lists no tool, because none is public yet.
+  await expect(page.locator('.links a')).toHaveText(beforeLaunch() ? [] : ['Planted Mistakes', 'Weekly log']);
 });
 
 test('a skipped question is named and gets the focus', async ({ page }) => {
@@ -69,7 +72,7 @@ test('nothing ready still gives a next step', async ({ page }) => {
 
 test('questions about tools appear only when those tools are live', async ({ page }) => {
   await page.route('**/prove-and-undo/', async (route) => {
-    const html = readFileSync('planner/index.html', 'utf8').replaceAll('live: false', 'live: true');
+    const html = readFileSync(file(), 'utf8').replaceAll('live: false', 'live: true');
     await route.fulfill({ contentType: 'text/html', body: html });
   });
   await page.goto('./');
