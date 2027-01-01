@@ -1,6 +1,6 @@
 // One self-contained page for a Claude artifact, made from planner/index.html.
 // npm run artifact             before launch: links say "link added at launch", no tools are listed
-// npm run artifact -- --live   once the playbook page, this repo and Planted Mistakes are public
+// npm run artifact -- --live   once the playbook page, this repo and the five tools are public
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 const live = process.argv.includes('--live');
@@ -37,8 +37,10 @@ if (!live) {
   swap(/<a href="[^"]*ai-playbook-for-small-business\/"[^>]*>Read the playbook<\/a>/, '<span class="hint">Read the playbook: link added at launch</span>');
   swap(/<a href="[^"]*"[^>]*>Text, templates and code on GitHub<\/a>/, 'Text, templates and code on GitHub: link added at launch.');
   swap(' The questions and the rules are also in the playbook, linked above.', '');
-  swap("id: 'planted-mistakes', live: true", "id: 'planted-mistakes', live: false");
-  swap('https://rehan-decodes.github.io/planted-mistakes/', '');
+  for (const id of ['planted-mistakes', 'site-keys-sheet', 'automation-handover-pack', 'plugin-php-check', 'search-drop-split']) {
+    swap(`id: '${id}', live: true`, `id: '${id}', live: false`);
+    swap(`https://rehan-decodes.github.io/${id}/`, '');
+  }
   swap(/const LOG = .*\n/, '');
   swap('return found.length < 2 ? [...found, LOG] : found;', 'return found;');
   swap('by Rehan Ur Rashid: https://github.com/rehan-decodes/prove-and-undo', 'by Rehan Ur Rashid: https://rehanurrashid.com');

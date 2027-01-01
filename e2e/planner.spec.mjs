@@ -13,6 +13,14 @@ const addTask = async (page, name) => { await page.getByLabel('What did you do l
 const start = (page) => page.getByRole('button', { name: 'Next: six questions' }).click();
 const answer = async (page, answers) => { for (const [i, a] of answers.entries()) await page.locator('fieldset').nth(i).getByRole('radio', { name: a }).check(); };
 const go = (page, name) => page.getByRole('button', { name, exact: true }).click();
+// With live tools the last task leads to the tool questions first. Before launch the artifact has none.
+const toolsOrPlan = (page) => page.getByRole('button', { name: /^(Next: tools|See my plan)$/ }).click();
+const plan = async (page, answers = ['No', 'No', 'No', 'No']) => {
+  await toolsOrPlan(page);
+  if (beforeLaunch()) return;
+  await answer(page, answers);
+  await go(page, 'See my plan');
+};
 const noAxe = async (page) => expect((await new AxeBuilder({ page }).analyze()).violations.map((v) => `${v.id}: ${v.nodes[0].html}`)).toEqual([]);
 const noSideways = async (page) => expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 
@@ -24,7 +32,7 @@ test('a whole plan: one to hand over, one to keep, one not yet', async ({ page }
   await start(page);
   await answer(page, GOOD); await go(page, 'Next task');
   await answer(page, HARD); await go(page, 'Next task');
-  await answer(page, NO_PROOF); await go(page, 'See my plan');
+  await answer(page, NO_PROOF); await plan(page);
   await expect(page.locator('.verdict.handover')).toContainText('Reply to common questions');
   await expect(page.locator('.verdict.keep')).toContainText('Hard to undo');
   await expect(page.locator('.rest')).toContainText('First find something to check it against');
@@ -37,7 +45,7 @@ test('a skipped question is named and gets the focus', async ({ page }) => {
   await go(page, 'Sort leads');
   await start(page);
   await answer(page, ['Yes', 'Yes']);
-  await go(page, 'See my plan');
+  await toolsOrPlan(page);
   await expect(page.locator('#check .problem')).toHaveText('Question 3 has no answer yet.');
   await expect(page.locator('#check input').first()).toBeFocused();
 });
@@ -60,13 +68,13 @@ test('nothing ready still gives a next step', async ({ page }) => {
   await go(page, 'Make quotes');
   await start(page);
   await answer(page, NO_PROOF);
-  await go(page, 'See my plan');
+  await plan(page);
   await expect(page.getByText('Nothing is ready yet, and that is a useful answer.')).toBeVisible();
   await expect(page.locator('.verdict')).toContainText('One step away');
   await go(page, 'Change my answers');
   await expect(page.locator('#check input').nth(1)).toBeChecked();
   await answer(page, HARD);
-  await go(page, 'See my plan');
+  await plan(page);
   await expect(page.getByText('Try one more task')).toBeVisible();
 });
 
@@ -126,6 +134,10 @@ test('the keyboard is enough', async ({ page }) => {
     await page.keyboard.press('Space');
     if (a === 'No') await page.keyboard.press('ArrowRight');
   }
+  if (!beforeLaunch()) {
+    await tabTo('Next: tools');
+    for (let i = 0; i < 4; i++) { await page.keyboard.press('Tab'); await page.keyboard.press('Space'); }
+  }
   await tabTo('See my plan');
   await expect(page.locator('.verdict.handover')).toContainText('Reply to reviews');
 });
@@ -163,8 +175,9 @@ for (const colorScheme of ['light', 'dark']) for (const width of [360, 1280]) {
     await check();
     await go(page, 'Next task');
     await answer(page, NO_PROOF);
-    await go(page, 'See my plan');
+    await toolsOrPlan(page);
     await check();
+    if (!beforeLaunch()) { await answer(page, ['Yes', 'Yes', 'Yes', 'Yes']); await go(page, 'See my plan'); await check(); }
     const small = await page.locator('button:visible, textarea:visible').evaluateAll((all) => all.filter((n) => n.getBoundingClientRect().height < 44).map((n) => n.textContent));
     expect(small).toEqual([]);
   });

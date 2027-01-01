@@ -77,6 +77,7 @@ for (const [name, size] of [['phone', { width: 360, height: 740 }], ['desktop', 
     await answer(['Yes', 'Yes', 'Yes', 'Yes', 'No', 'No']);
     await go('Next task');
     await answer(['Yes', 'Yes', 'Yes', 'No', 'No', 'No']);
+    if (live) { await go('Next: tools'); await look('tools'); await answer(['No', 'Yes', 'Yes', 'Yes']); }
     await go('See my plan');
     await expect(frame.locator('.verdict.handover')).toContainText('Sort leads');
     await expect(frame.locator('.verdict.keep')).toContainText('Make quotes');

@@ -31,9 +31,13 @@ Setting up one task takes about an hour. That's an estimate, and so is the half 
 |---|---|---|
 | Pick | [The planner](https://rehan-decodes.github.io/prove-and-undo/) | Sorts your own tasks |
 | Brief | [Brief](templates/brief.md) | Four lines to copy, and a filled example |
+| Brief | [Automation Handover Pack](https://github.com/rehan-decodes/automation-handover-pack) | Turns a workflow file for n8n into a page your client can read |
 | Limit | [Limits](templates/limits.md) and [approval rule](templates/approval-rule.md) | What it may do alone, and what counts as a yes |
+| Limit | [Site Keys Sheet](https://github.com/rehan-decodes/site-keys-sheet) | One sheet of who holds each key to a website, with no passwords in it |
 | Prove | [Planted Mistakes](https://github.com/rehan-decodes/planted-mistakes) | Hides mistakes in your own text and shows which ones you missed |
+| Prove | [Plugin PHP Check](https://github.com/rehan-decodes/plugin-php-check) | Shows which WordPress plugins to update or replace before a PHP change |
 | Learn | [Weekly log](templates/weekly-log.csv) | A sheet with room for the four numbers |
+| Learn | [Search Drop Split](https://github.com/rehan-decodes/search-drop-split) | Shows where lost Google clicks went, from a Search Console export |
 
 ## If you have five minutes
 

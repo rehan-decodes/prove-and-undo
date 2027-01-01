@@ -34,8 +34,11 @@ for (const [n, set] of answers.entries()) {
   }
   await page.evaluate(() => scrollTo(0, 0));
   await frame(n ? 1 : 0.6);
-  await go(n < 2 ? 'Next task' : 'See my plan');
+  await go(n < 2 ? 'Next task' : 'Next: tools');
 }
+for (const [i, a] of ['Yes', 'No', 'Yes', 'No'].entries()) await page.locator('fieldset').nth(i).getByRole('radio', { name: a }).check();
+await frame(1.2);
+await go('See my plan');
 await frame(3.4);
 await page.getByText('Your four-line brief').evaluate((n) => n.scrollIntoView({ block: 'start' }));
 await page.evaluate(() => scrollBy(0, -40));
